@@ -11,6 +11,7 @@ const selectedCourse = document.getElementById("selectedCourse");
 const courseName = document.getElementById("course")
 
 const registrationMessage = document.getElementById("registrationMessage");
+const completionMessage = document.getElementById("completionMessage");
 
 const Btn = document.getElementById("getCourse");
 
@@ -105,11 +106,12 @@ registerStudent(course, function (student) {
 
 
 // Task 6: Promise-based registration
+
 function checkCourseAvailability(course) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (course === "React Fundamentals") {
-                reject(new Error(`${course} is currently unavailable.`));
+                reject(`${course} is currently unavailable.`);
             } else {
                 console.log(`Course available: ${course}`);
                 resolve(course);
@@ -122,7 +124,7 @@ function registerStudent(student, course) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (!student.name || !student.email) {
-                reject(new Error("Registration failed: invalid student details."));
+                reject("Registration failed: invalid student details.");
             } else {
                 console.log(`Student registered: ${student.name} for ${course}`);
                 resolve({ student, course });
@@ -135,9 +137,9 @@ function sendConfirmation(registrationData) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (!registrationData.student.email) {
-                reject(new Error("Confirmation failed: missing email address."));
+                reject("Confirmation failed: missing email address.");
             } else {
-                const message = `Registration successful! Confirmation sent to ${registrationData.student.email} for ${registrationData.course}.`;
+                const message = "Registration successful!";
                 console.log(message);
                 resolve(message);
             }
@@ -145,7 +147,6 @@ function sendConfirmation(registrationData) {
     });
 }
 
-function registerWithPromises(student, course) {
     checkCourseAvailability(course)
         .then((availableCourse) => {
             registrationMessage.textContent = `Course available. Registering ${student.name}...`;
@@ -166,7 +167,7 @@ function registerWithPromises(student, course) {
             console.log("Registration process completed");
             completionMessage.textContent = "Registration process completed";
         });
-}
+
 
 // Task 7: Async/await registration
 
