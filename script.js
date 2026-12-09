@@ -69,68 +69,32 @@ checkStudentDetails( "Amina", "amina@example.com",function(student) {
 })
 
 // Task 5: Callback-based registration
-function checkCourseAvailabilityCallback(course, onSuccess, onError) {
+function checkCourseAvailability(course, callback) {
     setTimeout(() => {
-        if (course === "React Fundamentals") {
-            onError(`${course} is currently unavailable.`);
+        if (course === "") {
+            console.log(`${course} is currently unavailable.`);
         } else {
-            console.log(`[Callback] Course available: ${course}`);
-            onSuccess(course);
+            console.log(` Course available: ${course}`);
+            callback();
         }
     }, 1000);
 }
 
-function registerStudentCallback(student, course, onSuccess, onError) {
+function registerStudent(student, course,callback) {
     setTimeout(() => {
-        if (!student || !student.name) {
-            onError("Registration failed: missing student details.");
-            return;
-        }
-        console.log(`[Callback] Student registered: ${student.name} (${course})`);
-        onSuccess({ student, course });
+        console.log(`Student registered: ${student.name} (${course})`);
+        callback();
     }, 1000);
 }
 
-function sendConfirmationCallback(registrationData, onSuccess, onError) {
+function sendConfirmation(registrationData,callback) {
     setTimeout(() => {
-        if (!registrationData || !registrationData.student.email) {
-            onError("Failed to send confirmation.");
-            return;
-        }
-        const message = `Confirmation sent to ${registrationData.student.email} for ${registrationData.course}.`;
-        console.log(`[Callback] ${message}`);
-        onSuccess(message);
+        console.log(` ${registrationData}`);
+        callback();
     }, 1000);
 }
 
-function registerWithCallbacks(student, course) {
-    checkCourseAvailabilityCallback(
-        course,
-        (availableCourse) => {
-            registerStudentCallback(
-                student,
-                availableCourse,
-                (registrationData) => {
-                    sendConfirmationCallback(
-                        registrationData,
-                        (confirmationMessage) => {
-                            registrationMessage.textContent = confirmationMessage;
-                        },
-                        (confirmError) => {
-                            registrationMessage.textContent = confirmError;
-                        }
-                    );
-                },
-                (registerError) => {
-                    registrationMessage.textContent = registerError;
-                }
-            );
-        },
-        (availabilityError) => {
-            registrationMessage.textContent = availabilityError;
-        }
-    );
-}
+
 
 
 // Task 6: Promise-based registration
