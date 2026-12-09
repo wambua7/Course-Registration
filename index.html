@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+ body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+#courses {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.course-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+}
+
+input,
+select,
+button {
+    padding: 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+#courseMessage,
+#registrationMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+</style>
+<body>
+
+    <h1>Available Courses</h1>
+
+    <div id="courses">
+        <div class="course-card" data-course="JavaScript Fundamentals">
+            <h2 id="course">JavaScript Fundamentals</h2>
+            <button class="view-button">View Course</button>
+        </div>
+
+        <div class="course-card" data-course="React Fundamentals">
+            <h2>React Fundamentals</h2>
+            <button class="view-button">View Course</button>
+        </div>
+
+        <div class="course-card" data-course="Python Fundamentals">
+            <h2>Python Fundamentals</h2>
+            <button class="view-button" id="getCourse">View Course</button>
+        </div>
+    </div>
+
+    <p id="courseMessage"></p>
+
+    <h2>Register for a Course</h2>
+
+    <form id="registrationForm">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" required>
+
+        <label for="studentEmail">Email Address</label>
+        <input type="email" id="studentEmail" required>
+
+        <label for="selectedCourse">Select Course</label>
+        <select id="selectedCourse" required>
+            <option value="">Choose a course</option>
+            <option value="JavaScript Fundamentals">
+                JavaScript Fundamentals
+            </option>
+            <option value="React Fundamentals">
+                React Fundamentals
+            </option>
+            <option value="Python Fundamentals">
+                Python Fundamentals
+            </option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="registrationMessage"></p>
+
+    <script src="script.js" type="text/javascript"></script>
+</body>
+</html>
