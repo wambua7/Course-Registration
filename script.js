@@ -94,6 +94,13 @@ function sendConfirmation(registrationData,callback) {
     }, 1000);
 }
 
+checkCourseAvailability(function (course) {
+registerStudent(course, function (student) {
+        sendConfirmation(student, function (registrationData) {
+            console.log(registrationData);
+        });
+    });
+});
 
 
 
